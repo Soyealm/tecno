@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tecnosoluciones 2023 C.A. - Innovación y Equipamiento</title>
+    <meta name="description" content="Infraestructura tecnológica, mobiliario corporativo, desarrollo de software y ciberseguridad en Venezuela.">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Fuente Google Fonts (Inter) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+    <!-- Configuración de Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            blue: '#1e3a8a', /* Azul corporativo */
+                            orange: '#f97316', /* Naranja innovacion */
+                            dark: '#0f172a',
+                            light: '#f8fafc'
+                        }
+                    },
+                    animation: {
+                        'marquee': 'marquee 30s linear infinite',
+                        'blob': 'blob 10s infinite',
+                        'fade-in': 'fadeIn 0.3s ease-out forwards',
+                        'pulse-slow': 'pulse 8s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        marquee: {
+                            '0%': { transform: 'translateX(0%)' },
+                            '100%': { transform: 'translateX(-100%)' },
+                        },
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        },
+                        fadeIn: {
+                            '0%': { opacity: '0', transform: 'scale(0.95)' },
+                            '100%': { opacity: '1', transform: 'scale(1)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Estilos Personalizados -->
+    <style>
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease-out; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        .service-card:hover .icon-box { transform: scale(1.1) rotate(5deg); }
+        section { scroll-margin-top: 100px; }
+        
+        /* Modal Styles */
+        #product-modal, #service-modal { backdrop-filter: blur(5px); }
+        
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: #0f172a; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 5px; }
+        ::-webkit-scrollbar-thumb:hover { background: #f97316; }
+
+        /* Efecto vidrio para el navbar */
+        .glass-nav {
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-orange-500 selection:text-white relative">
+
+    <!-- MARCA DE AGUA (FONDO) -->
+    <div class="fixed inset-0 z-0 flex items-center justify-center pointer-events-none overflow-hidden">
+        <img src="Tecno_Soluciones_Logo_Reescalado-removebg.jpg" alt="" class="w-[80vw] md:w-[40vw] opacity-[0.03] animate-pulse-slow object-contain grayscale">
+    </div>
+
+    <!-- NAVBAR (Oscuro y Premium) -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 py-4 bg-transparent text-white">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="bg-white/10 p-1 rounded-lg backdrop-blur-sm">
+                    <img src="Tecno_Soluciones_Logo_Reescalado-removebg.jpg" alt="Logo Tecnosoluciones" class="h-10 w-auto object-contain transition-transform transform group-hover:scale-105 filter brightness-110">
+                </div>
+                <div class="hidden sm:flex flex-col leading-none">
+                    <span class="font-bold tracking-tight text-lg text-white">TECNOSOLUCIONES</span>
+                    <span class="text-brand-orange text-[10px] font-extrabold tracking-[0.2em] uppercase">2023 C.A.</span>
+                </div>
+            </a>
+
+            <div class="hidden lg:flex gap-6 items-center">
+                <a href="#inicio" class="text-sm font-medium hover:text-brand-orange transition-colors uppercase tracking-wide">Inicio</a>
+                <a href="#servicios" class="text-sm font-medium hover:text-brand-orange transition-colors uppercase tracking-wide">Soluciones</a>
+                <a href="#catalogo" class="text-sm font-medium hover:text-brand-orange transition-colors uppercase tracking-wide">Catálogo</a>
+                <a href="#consultoria" class="text-sm font-medium hover:text-brand-orange transition-colors uppercase tracking-wide">Consultoría y Capacitación</a>
+                <a href="#nosotros" class="text-sm font-medium hover:text-brand-orange transition-colors uppercase tracking-wide">Nosotros</a>
+                <a href="#actualidad" class="text-sm font-medium hover:text-brand-orange transition-colors uppercase tracking-wide">Actualidad</a>
+                <a href="#contacto" class="bg-brand-orange text-white px-6 py-2.5 rounded-full font-bold shadow-lg hover:bg-orange-600 hover:shadow-orange-500/50 transition-all transform hover:-translate-y-0.5 text-sm border border-transparent hover:border-white/20">
+                    Contáctanos
+                </a>
+            </div>
+
+            <button id="mobile-menu-btn" class="lg:hidden text-white p-2 focus:outline-none">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+            </button>
+        </div>
+
+        <!-- MOBILE MENU -->
+        <div id="mobile-menu" class="hidden lg:hidden absolute top-full left-0 w-full bg-slate-900 border-t border-slate-800 shadow-xl">
+            <div class="flex flex-col p-6 space-y-4">
+                <a href="#inicio" class="mobile-link text-lg font-medium text-slate-300 hover:text-white border-b border-slate-800 pb-2">Inicio</a>
+                <a href="#servicios" class="mobile-link text-lg font-medium text-slate-300 hover:text-white border-b border-slate-800 pb-2">Soluciones</a>
+                <a href="#catalogo" class="mobile-link text-lg font-medium text-slate-300 hover:text-white border-b border-slate-800 pb-2">Catálogo</a>
+                <a href="#consultoria" class="mobile-link text-lg font-medium text-slate-300 hover:text-white border-b border-slate-800 pb-2">Consultoría y Capacitación</a>
+                <a href="#nosotros" class="mobile-link text-lg font-medium text-slate-300 hover:text-white border-b border-slate-800 pb-2">Nosotros</a>
+                 <a href="#actualidad" class="mobile-link text-lg font-medium text-slate-300 hover:text-white border-b border-slate-800 pb-2">Actualidad</a>
+                <a href="#contacto" class="mobile-link text-lg font-bold text-brand-orange">Contáctanos</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <header id="inicio" class="relative pt-32 pb-24 md:pt-48 md:pb-36 overflow-hidden bg-slate-900 text-white z-10">
+        <div class="absolute inset-0 bg-gradient-to-br from-slate-900 via-blue-900 to-slate-900 z-0"></div>
+        <div class="absolute top-0 right-0 -z-0 w-full h-full overflow-hidden opacity-40">
+            <div class="absolute -top-20 -right-20 w-96 h-96 bg-blue-500 rounded-full mix-blend-screen filter blur-[100px] animate-blob"></div>
+            <div class="absolute top-40 -left-20 w-80 h-80 bg-orange-500 rounded-full mix-blend-screen filter blur-[100px] animate-blob animation-delay-2000"></div>
+            <div class="absolute -bottom-20 right-1/3 w-72 h-72 bg-purple-500 rounded-full mix-blend-screen filter blur-[100px] animate-blob animation-delay-4000"></div>
+        </div>
+
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="reveal active text-center md:text-left">
+                    <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur border border-white/20 text-blue-200 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider mb-6 shadow-lg">
+                        <span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span>
+                        Cobertura Nacional Garantizada
+                    </div>
+                    <h1 class="text-4xl md:text-6xl font-extrabold leading-tight mb-6 tracking-tight">
+                        Transformación Digital & <br>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-yellow-300">Equipamiento Integral</span>
+                    </h1>
+                    <p class="text-lg text-blue-100/80 mb-8 leading-relaxed max-w-xl mx-auto md:mx-0">
+                        Proveemos infraestructura TI, mobiliario corporativo de vanguardia y ciberseguridad avanzada. 
+                        Su aliado estratégico en Venezuela: <span class="font-bold text-white">Tecnosoluciones 2023 C.A.</span>
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+                        <a href="#contacto" class="flex items-center justify-center gap-2 bg-brand-orange text-white px-8 py-4 rounded-lg font-bold shadow-lg hover:bg-orange-600 transition-all hover:shadow-orange-500/40 group border border-transparent">
+                            Solicitar Asesoría
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                            </svg>
+                        </a>
+                        <a href="#catalogo" class="flex items-center justify-center gap-2 bg-white/10 backdrop-blur text-white border border-white/20 px-8 py-4 rounded-lg font-bold hover:bg-white/20 transition-all shadow-sm">
+                            Ver Catálogo
+                        </a>
+                    </div>
+                </div>
+
+                <div class="relative hidden md:block reveal delay-200 perspective-1000">
+                    <div class="relative z-10 grid grid-cols-2 gap-4 transform rotate-y-12 rotate-x-6 hover:rotate-0 transition-transform duration-700">
+                        <div class="bg-white/10 backdrop-blur-md p-6 rounded-2xl shadow-2xl border border-white/10 transform translate-y-8">
+                            <div class="w-12 h-12 bg-blue-600 rounded-lg flex items-center justify-center mb-4 text-white shadow-lg shadow-blue-600/50">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" /></svg>
+                            </div>
+                            <h3 class="font-bold text-lg text-white">Software</h3>
+                            <p class="text-sm text-blue-200">Desarrollo a Medida</p>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur-md p-6 rounded-2xl shadow-2xl border border-white/10">
+                             <div class="w-12 h-12 bg-orange-500 rounded-lg flex items-center justify-center mb-4 text-white shadow-lg shadow-orange-500/50">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg>
+                            </div>
+                            <h3 class="font-bold text-lg text-white">Ciberseguridad</h3>
+                            <p class="text-sm text-blue-200">Protección de Datos</p>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur-md p-6 rounded-2xl shadow-2xl border border-white/10 col-span-2 mx-12">
+                             <div class="w-12 h-12 bg-slate-800 rounded-lg flex items-center justify-center mb-4 text-white shadow-lg border border-white/20">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" /></svg>
+                            </div>
+                            <h3 class="font-bold text-lg text-white">Infraestructura & Mobiliario</h3>
+                            <p class="text-sm text-blue-200">Proyectos Llave en Mano</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="absolute bottom-0 left-0 w-full overflow-hidden leading-none">
+            <svg class="relative block w-full h-[60px] md:h-[100px]" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" class="fill-white/95"></path>
+            </svg>
+        </div>
+    </header>
+
+    <!-- CLIENTS MARQUEE -->
+    <section class="bg-white/95 py-10 overflow-hidden relative z-10 backdrop-blur-sm">
+        <div class="container mx-auto px-6 mb-6 text-center">
+            <p class="text-slate-500 text-xs md:text-sm uppercase tracking-[0.2em] font-bold">Confianza Corporativa & Gubernamental</p>
+        </div>
+        <div class="relative w-full overflow-hidden">
+            <div class="flex whitespace-nowrap animate-marquee">
+                <div class="flex items-center gap-16 mx-8 opacity-60 hover:opacity-100 transition-opacity grayscale hover:grayscale-0">
+                    <div class="text-center"><h3 class="text-2xl font-bold text-slate-800">TeleSUR</h3><p class="text-xs text-slate-500">Medios</p></div>
+                    <div class="text-center"><h3 class="text-2xl font-bold text-slate-800">FASMEE</h3><p class="text-xs text-slate-500">Salud</p></div>
+                    <div class="text-center"><h3 class="text-2xl font-bold text-slate-800">Turboven</h3><p class="text-xs text-slate-500">Energía</p></div>
+                    <div class="text-center"><h3 class="text-2xl font-bold text-slate-800">SENIAT</h3><p class="text-xs text-slate-500">Gobierno</p></div>
+                    <div class="text-center"><h3 class="text-2xl font-bold text-slate-800">Banca</h3><p class="text-xs text-slate-500">Finanzas</p></div>
+                    <div class="text-center ml-16"><h3 class="text-2xl font-bold text-slate-800">TeleSUR</h3><p class="text-xs text-slate-500">Medios</p></div>
+                    <div class="text-center"><h3 class="text-2xl font-bold text-slate-800">FASMEE</h3><p class="text-xs text-slate-500">Salud</p></div>
+                    <div class="text-center"><h3 class="text-2xl font-bold text-slate-800">Turboven</h3><p class="text-xs text-slate-500">Energía</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES SECTION -->
+    <section id="servicios" class="py-24 bg-slate-50/90 relative z-10">
+        <div class="container mx-auto px-6">
+            <div class="mb-16 text-center max-w-3xl mx-auto reveal">
+                <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 mb-4 relative inline-block">
+                    Soluciones Integrales
+                    <span class="absolute -bottom-2 left-0 w-1/2 h-1 bg-brand-orange rounded-full"></span>
+                </h2>
+                <p class="text-lg text-slate-600 mt-4">
+                    Haz clic en cada solución para ver el detalle completo de nuestros servicios.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Service 1: Infra -->
+                <div class="service-card cursor-pointer bg-white p-8 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-100 group reveal delay-100" onclick="openServiceModal('infraestructura')">
+                    <div class="icon-box mb-6 bg-slate-50 w-16 h-16 rounded-xl flex items-center justify-center shadow-inner transition-transform duration-300">
+                        <svg class="w-8 h-8 text-brand-orange" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3 group-hover:text-brand-blue transition-colors">Infraestructura TI</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">Centros de datos, Servidores, UPS y Cableado Estructurado.</p>
+                    <p class="text-brand-orange text-xs font-bold mt-4 flex items-center">Ver detalles <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg></p>
+                </div>
+                <!-- Service 2: Software -->
+                <div class="service-card cursor-pointer bg-white p-8 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-100 group reveal delay-200" onclick="openServiceModal('software')">
+                    <div class="icon-box mb-6 bg-slate-50 w-16 h-16 rounded-xl flex items-center justify-center shadow-inner transition-transform duration-300">
+                         <svg class="w-8 h-8 text-brand-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3 group-hover:text-brand-blue transition-colors">Desarrollo Software</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">Apps web, móviles y sistemas administrativos a medida.</p>
+                    <p class="text-brand-orange text-xs font-bold mt-4 flex items-center">Ver detalles <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg></p>
+                </div>
+                <!-- Service 3: Ciberseguridad -->
+                <div class="service-card cursor-pointer bg-white p-8 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-100 group reveal delay-300" onclick="openServiceModal('ciberseguridad')">
+                    <div class="icon-box mb-6 bg-slate-50 w-16 h-16 rounded-xl flex items-center justify-center shadow-inner transition-transform duration-300">
+                         <svg class="w-8 h-8 text-brand-orange" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3 group-hover:text-brand-blue transition-colors">Ciberseguridad</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">Seguridad lógica, protección de datos y CCTV inteligente.</p>
+                    <p class="text-brand-orange text-xs font-bold mt-4 flex items-center">Ver detalles <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg></p>
+                </div>
+                <!-- Service 4: Mobiliario -->
+                <div class="service-card cursor-pointer bg-white p-8 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-100 group reveal delay-400" onclick="openServiceModal('mobiliario')">
+                    <div class="icon-box mb-6 bg-slate-50 w-16 h-16 rounded-xl flex items-center justify-center shadow-inner transition-transform duration-300">
+                         <svg class="w-8 h-8 text-brand-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3 group-hover:text-brand-blue transition-colors">Mobiliario</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">Equipamiento ergonómico, oficinas modernas y remodelaciones.</p>
+                    <p class="text-brand-orange text-xs font-bold mt-4 flex items-center">Ver detalles <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CATALOG SECTION (Transparent BG) -->
+    <section id="catalogo" class="py-24 bg-white/95 relative z-10 backdrop-blur-sm">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-12 reveal">
+                <div>
+                    <h2 class="text-3xl font-extrabold text-slate-900 mb-4">Catálogo Destacado</h2>
+                    <p class="text-slate-600 max-w-xl">
+                        Haz clic en "Solicitar Cotización" para ver detalles y contactarnos por WhatsApp directamente por el producto.
+                    </p>
+                </div>
+                <!-- Filters -->
+                <div class="flex flex-wrap gap-2 mt-6 md:mt-0 bg-slate-100 p-1 rounded-lg shadow-inner">
+                    <button onclick="filterCatalog('all')" class="filter-btn active px-4 py-2 rounded-md text-sm font-semibold transition-all bg-brand-blue text-white shadow-md" data-filter="all">Todos</button>
+                    <button onclick="filterCatalog('it')" class="filter-btn px-4 py-2 rounded-md text-sm font-semibold transition-all text-slate-600 hover:bg-white" data-filter="it">IT</button>
+                    <button onclick="filterCatalog('mobiliario')" class="filter-btn px-4 py-2 rounded-md text-sm font-semibold transition-all text-slate-600 hover:bg-white" data-filter="mobiliario">Mobiliario</button>
+                    <button onclick="filterCatalog('seguridad')" class="filter-btn px-4 py-2 rounded-md text-sm font-semibold transition-all text-slate-600 hover:bg-white" data-filter="seguridad">Seguridad</button>
+                </div>
+            </div>
+
+            <!-- Grid Items -->
+            <div id="catalog-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Item 1: Servers -->
+                <div class="catalog-item it bg-slate-50 rounded-xl overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300 border border-slate-100 group reveal">
+                    <div class="h-56 bg-slate-200 relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1558494949-ef526b0042a0?auto=format&fit=crop&w=800&q=80" alt="Servidores Dell" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-4 right-4 bg-white/90 backdrop-blur text-xs font-bold px-2 py-1 rounded text-slate-600 uppercase shadow">IT</span>
+                    </div>
+                    <div class="p-6">
+                        <h4 class="font-bold text-lg text-slate-800 mb-2">Servidores Dell PowerEdge</h4>
+                        <p class="text-sm text-slate-500 mb-4">Alto rendimiento para Data Centers.</p>
+                        <button onclick="openModal('https://images.unsplash.com/photo-1558494949-ef526b0042a0?auto=format&fit=crop&w=800&q=80', 'Servidores Dell PowerEdge')" class="w-full bg-white hover:bg-brand-blue hover:text-white text-slate-700 font-semibold py-2 rounded transition-colors text-sm border border-slate-200 hover:border-brand-blue">Solicitar Cotización</button>
+                    </div>
+                </div>
+                <div class="catalog-item mobiliario bg-slate-50 rounded-xl overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300 border border-slate-100 group reveal">
+                    <div class="h-56 bg-slate-200 relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1505843490538-5133c6c7d0e1?auto=format&fit=crop&w=800&q=80" alt="Silla Ergonómica" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-4 right-4 bg-white/90 backdrop-blur text-xs font-bold px-2 py-1 rounded text-slate-600 uppercase shadow">Mobiliario</span>
+                    </div>
+                    <div class="p-6">
+                        <h4 class="font-bold text-lg text-slate-800 mb-2">Silla Ergonómica Mesh</h4>
+                        <p class="text-sm text-slate-500 mb-4">Confort para jornadas largas.</p>
+                        <button onclick="openModal('https://images.unsplash.com/photo-1505843490538-5133c6c7d0e1?auto=format&fit=crop&w=800&q=80', 'Silla Ergonómica Mesh')" class="w-full bg-white hover:bg-brand-blue hover:text-white text-slate-700 font-semibold py-2 rounded transition-colors text-sm border border-slate-200 hover:border-brand-blue">Solicitar Cotización</button>
+                    </div>
+                </div>
+                <div class="catalog-item seguridad bg-slate-50 rounded-xl overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300 border border-slate-100 group reveal">
+                    <div class="h-56 bg-slate-200 relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1557597774-9d273605dfa9?auto=format&fit=crop&w=800&q=80" alt="CCTV" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-4 right-4 bg-white/90 backdrop-blur text-xs font-bold px-2 py-1 rounded text-slate-600 uppercase shadow">Seguridad</span>
+                    </div>
+                    <div class="p-6">
+                        <h4 class="font-bold text-lg text-slate-800 mb-2">Kit CCTV Hikvision 4K</h4>
+                        <p class="text-sm text-slate-500 mb-4">Vigilancia de alta resolución.</p>
+                        <button onclick="openModal('https://images.unsplash.com/photo-1557597774-9d273605dfa9?auto=format&fit=crop&w=800&q=80', 'Kit CCTV Hikvision 4K')" class="w-full bg-white hover:bg-brand-blue hover:text-white text-slate-700 font-semibold py-2 rounded transition-colors text-sm border border-slate-200 hover:border-brand-blue">Solicitar Cotización</button>
+                    </div>
+                </div>
+                <div class="catalog-item it bg-slate-50 rounded-xl overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300 border border-slate-100 group reveal">
+                    <div class="h-56 bg-slate-200 relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=800&q=80" alt="Laptops" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-4 right-4 bg-white/90 backdrop-blur text-xs font-bold px-2 py-1 rounded text-slate-600 uppercase shadow">IT</span>
+                    </div>
+                    <div class="p-6">
+                        <h4 class="font-bold text-lg text-slate-800 mb-2">Laptops HP ProBook</h4>
+                        <p class="text-sm text-slate-500 mb-4">Rendimiento empresarial.</p>
+                        <button onclick="openModal('https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=800&q=80', 'Laptops HP ProBook')" class="w-full bg-white hover:bg-brand-blue hover:text-white text-slate-700 font-semibold py-2 rounded transition-colors text-sm border border-slate-200 hover:border-brand-blue">Solicitar Cotización</button>
+                    </div>
+                </div>
+                 <div class="catalog-item mobiliario bg-slate-50 rounded-xl overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300 border border-slate-100 group reveal">
+                    <div class="h-56 bg-slate-200 relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1518455027359-f3f8164ba6bd?auto=format&fit=crop&w=800&q=80" alt="Escritorio" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-4 right-4 bg-white/90 backdrop-blur text-xs font-bold px-2 py-1 rounded text-slate-600 uppercase shadow">Mobiliario</span>
+                    </div>
+                    <div class="p-6">
+                        <h4 class="font-bold text-lg text-slate-800 mb-2">Escritorio Gerencial L</h4>
+                        <p class="text-sm text-slate-500 mb-4">Diseño moderno y funcional.</p>
+                        <button onclick="openModal('https://images.unsplash.com/photo-1518455027359-f3f8164ba6bd?auto=format&fit=crop&w=800&q=80', 'Escritorio Gerencial L')" class="w-full bg-white hover:bg-brand-blue hover:text-white text-slate-700 font-semibold py-2 rounded transition-colors text-sm border border-slate-200 hover:border-brand-blue">Solicitar Cotización</button>
+                    </div>
+                </div>
+                 <div class="catalog-item it bg-slate-50 rounded-xl overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300 border border-slate-100 group reveal">
+                    <div class="h-56 bg-slate-200 relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1612815154858-60aa4c59eaa6?auto=format&fit=crop&w=800&q=80" alt="Impresoras" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-4 right-4 bg-white/90 backdrop-blur text-xs font-bold px-2 py-1 rounded text-slate-600 uppercase shadow">IT</span>
+                    </div>
+                    <div class="p-6">
+                        <h4 class="font-bold text-lg text-slate-800 mb-2">Impresoras Fiscales</h4>
+                        <p class="text-sm text-slate-500 mb-4">Cumplimiento normativa Seniat.</p>
+                        <button onclick="openModal('https://images.unsplash.com/photo-1612815154858-60aa4c59eaa6?auto=format&fit=crop&w=800&q=80', 'Impresoras Fiscales')" class="w-full bg-white hover:bg-brand-blue hover:text-white text-slate-700 font-semibold py-2 rounded transition-colors text-sm border border-slate-200 hover:border-brand-blue">Solicitar Cotización</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONSULTORIA & CAPACITACION SECTION (Dark, no transparency needed) -->
+    <section id="consultoria" class="py-24 bg-slate-900 text-white relative overflow-hidden z-10">
+         <div class="absolute inset-0 bg-gradient-to-br from-slate-900 via-blue-900/50 to-slate-900 z-0"></div>
+         <div class="container mx-auto px-6 relative z-10">
+             <div class="grid md:grid-cols-2 gap-12 items-center">
+                 <div class="reveal">
+                     <h2 class="text-3xl md:text-4xl font-extrabold mb-6">Consultoría y Capacitación</h2>
+                     <p class="text-blue-100 text-lg mb-8">
+                         No solo entregamos tecnología, aseguramos que su equipo sepa utilizarla al máximo. Nuestros programas de formación in-company están diseñados para elevar la productividad desde el primer día.
+                     </p>
+                     <ul class="space-y-4 mb-8">
+                         <li class="flex items-center gap-3">
+                             <div class="w-2 h-2 bg-brand-orange rounded-full"></div>
+                             <span>Adiestramiento en nuevos sistemas operativos.</span>
+                         </li>
+                         <li class="flex items-center gap-3">
+                             <div class="w-2 h-2 bg-brand-orange rounded-full"></div>
+                             <span>Talleres de ciberseguridad para empleados.</span>
+                         </li>
+                         <li class="flex items-center gap-3">
+                             <div class="w-2 h-2 bg-brand-orange rounded-full"></div>
+                             <span>Optimización de flujos de trabajo digitales.</span>
+                         </li>
+                     </ul>
+                     <button class="bg-white text-slate-900 px-8 py-3 rounded-full font-bold hover:bg-brand-orange hover:text-white transition-all shadow-lg">
+                         Ver Planes de Formación
+                     </button>
+                 </div>
+                 <div class="relative reveal delay-200">
+                     <div class="absolute -inset-4 bg-brand-orange/20 rounded-full blur-2xl"></div>
+                     <img src="https://images.unsplash.com/photo-1544531586-fde5298cdd40?auto=format&fit=crop&w=800&q=80" alt="Capacitación" class="relative rounded-2xl shadow-2xl border border-white/10 transform hover:scale-105 transition-transform duration-500">
+                 </div>
+             </div>
+         </div>
+    </section>
+
+    <!-- SOBRE NOSOTROS SECTION (Reestructurada) -->
+    <section id="nosotros" class="py-24 bg-slate-50/90 relative z-10">
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="mb-20 text-center max-w-4xl mx-auto reveal">
+                <span class="text-brand-orange font-bold tracking-widest uppercase text-sm">Nuestra Esencia</span>
+                <h2 class="text-3xl md:text-5xl font-extrabold text-slate-900 mt-2 mb-8">Sobre Nosotros</h2>
+                <p class="text-lg text-slate-600 leading-relaxed mb-12">
+                    Somos <span class="font-bold text-slate-900">Tecnosoluciones 2023 C.A.</span> (RIF J-503882336), una empresa venezolana dedicada a la innovación tecnológica y el equipamiento integral. Nacemos con el firme propósito de cerrar la brecha digital en el sector corporativo y gubernamental, ofreciendo soluciones robustas, legales y adaptadas a las necesidades específicas de nuestro país.
+                </p>
+                
+                <div class="grid md:grid-cols-2 gap-8 text-left">
+                    <div class="bg-white p-8 rounded-2xl shadow-md border border-slate-100 hover:border-brand-blue transition-colors">
+                        <h4 class="text-xl font-bold text-brand-blue mb-4 flex items-center gap-2">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                            Misión
+                        </h4>
+                        <p class="text-slate-600">Proveer soluciones tecnológicas y de mobiliario de vanguardia que optimicen la operatividad de nuestros clientes, garantizando calidad, soporte técnico especializado y estricto cumplimiento normativo.</p>
+                    </div>
+                    <div class="bg-white p-8 rounded-2xl shadow-md border border-slate-100 hover:border-brand-orange transition-colors">
+                        <h4 class="text-xl font-bold text-brand-orange mb-4 flex items-center gap-2">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
+                            Visión
+                        </h4>
+                        <p class="text-slate-600">Ser la referencia nacional indiscutible en integración de tecnología y equipamiento corporativo, reconocidos por nuestra capacidad de respuesta inmediata y compromiso inquebrantable con la innovación en Venezuela.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mb-12 reveal">
+                <h3 class="text-2xl font-bold text-slate-900">Nuestro Liderazgo</h3>
+                <p class="text-slate-500 mt-2">Profesionales comprometidos con el desarrollo empresarial.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12">
+                <!-- Presidente -->
+                <div class="bg-white rounded-2xl p-8 shadow-sm hover:shadow-xl transition-shadow reveal delay-100 flex flex-col md:flex-row gap-6 items-center md:items-start text-center md:text-left border border-slate-100">
+                    <div class="w-32 h-32 bg-slate-100 rounded-full flex-shrink-0 overflow-hidden border-4 border-white shadow-md">
+                        <svg class="w-full h-full text-slate-300 p-2" fill="currentColor" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-bold text-slate-900">Rayner Betancourt</h3>
+                        <p class="text-brand-orange font-bold uppercase tracking-wider text-sm mb-4">Presidente</p>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                            Líder estratégico con amplia experiencia en la administración de recursos y logística corporativa a gran escala. Su gestión asegura la solidez operativa necesaria para proyectos de envergadura.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Vicepresidente -->
+                <div class="bg-white rounded-2xl p-8 shadow-sm hover:shadow-xl transition-shadow reveal delay-200 flex flex-col md:flex-row gap-6 items-center md:items-start text-center md:text-left border border-slate-100">
+                    <div class="w-32 h-32 bg-slate-100 rounded-full flex-shrink-0 overflow-hidden border-4 border-white shadow-md">
+                         <svg class="w-full h-full text-slate-300 p-2" fill="currentColor" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-bold text-slate-900">Eduardo Limpio</h3>
+                        <p class="text-brand-orange font-bold uppercase tracking-wider text-sm mb-4">Vicepresidente</p>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                            Especialista en integración tecnológica y operaciones. Dirige la ejecución técnica de proyectos complejos, garantizando que cada solución implementada cumpla con los más altos estándares de calidad.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ACTUALIDAD (NEWS) SECTION (Transparent BG) -->
+    <section id="actualidad" class="py-24 bg-white/95 relative z-10 backdrop-blur-sm">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 reveal">
+                <span class="text-brand-orange font-bold tracking-widest uppercase text-sm">Blog & Tendencias</span>
+                <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 mt-2">Actualidad Tecnológica</h2>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- News 1 -->
+                <div class="group cursor-pointer reveal delay-100">
+                    <div class="overflow-hidden rounded-xl mb-4 relative">
+                        <img src="https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=800&q=80" alt="IA" class="w-full h-56 object-cover transform group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute top-4 left-4 bg-brand-blue text-white text-xs font-bold px-3 py-1 rounded-full">Innovación</div>
+                    </div>
+                    <p class="text-slate-400 text-xs mb-2">Feb 10, 2026</p>
+                    <h3 class="text-xl font-bold text-slate-900 group-hover:text-brand-orange transition-colors mb-2">Inteligencia Artificial Generativa en Pymes Venezolanas</h3>
+                    <p class="text-slate-600 text-sm line-clamp-2">Cómo la IA está transformando la atención al cliente y la gestión de inventarios en el mercado local.</p>
+                </div>
+
+                <!-- News 2 -->
+                <div class="group cursor-pointer reveal delay-200">
+                    <div class="overflow-hidden rounded-xl mb-4 relative">
+                        <img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=800&q=80" alt="5G" class="w-full h-56 object-cover transform group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute top-4 left-4 bg-brand-blue text-white text-xs font-bold px-3 py-1 rounded-full">Redes</div>
+                    </div>
+                    <p class="text-slate-400 text-xs mb-2">Feb 05, 2026</p>
+                    <h3 class="text-xl font-bold text-slate-900 group-hover:text-brand-orange transition-colors mb-2">El impacto del 5G en la infraestructura empresarial</h3>
+                    <p class="text-slate-600 text-sm line-clamp-2">Preparando los centros de datos para la nueva velocidad de conexión y baja latencia.</p>
+                </div>
+
+                <!-- News 3 -->
+                <div class="group cursor-pointer reveal delay-300">
+                    <div class="overflow-hidden rounded-xl mb-4 relative">
+                        <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=800&q=80" alt="Ciberseguridad" class="w-full h-56 object-cover transform group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute top-4 left-4 bg-brand-blue text-white text-xs font-bold px-3 py-1 rounded-full">Seguridad</div>
+                    </div>
+                    <p class="text-slate-400 text-xs mb-2">Ene 28, 2026</p>
+                    <h3 class="text-xl font-bold text-slate-900 group-hover:text-brand-orange transition-colors mb-2">Tendencias de Ciberseguridad para 2026</h3>
+                    <p class="text-slate-600 text-sm line-clamp-2">Nuevos protocolos de protección de datos y defensa contra ransomware.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION (Transparent BG) -->
+    <section id="contacto" class="py-24 bg-slate-50/90 relative z-10">
+        <div class="container mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-12 bg-white rounded-3xl shadow-xl overflow-hidden reveal border border-slate-100">
+                
+                <div class="p-10 md:p-14 bg-brand-blue text-white relative overflow-hidden">
+                    <div class="relative z-10">
+                        <h3 class="text-3xl font-extrabold mb-6">Contáctanos</h3>
+                        <p class="text-blue-100 mb-8 text-lg">
+                            Estamos listos para potenciar tu empresa con tecnología de punta y mobiliario de primera.
+                        </p>
+                        <div class="space-y-6">
+                            <div class="flex items-start gap-4">
+                                <div class="bg-white/20 p-3 rounded-lg"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg></div>
+                                <div><p class="font-bold">WhatsApp / Teléfono</p><p class="text-blue-100">0424-176-01-86</p></div>
+                            </div>
+                            <div class="flex items-start gap-4">
+                                <div class="bg-white/20 p-3 rounded-lg"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v9a2 2 0 002 2z"></path></svg></div>
+                                <div><p class="font-bold">Correo</p><p class="text-blue-100 text-sm">tecnosoluciones2023ca@gmail.com</p></div>
+                            </div>
+                        </div>
+                        <div class="mt-12">
+                           <a href="https://wa.me/584241760186" target="_blank" class="inline-flex items-center gap-2 bg-green-500 hover:bg-green-600 text-white px-6 py-3 rounded-full font-bold transition-all shadow-lg">
+                             Chat en WhatsApp <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                           </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="p-10 md:p-14">
+                    <form class="space-y-6">
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div><label class="block text-sm font-bold text-slate-700 mb-2">Nombre</label><input type="text" class="w-full bg-slate-50 border border-slate-200 rounded-lg p-3 focus:border-brand-blue outline-none transition-colors" placeholder="Tu nombre"></div>
+                            <div><label class="block text-sm font-bold text-slate-700 mb-2">Empresa</label><input type="text" class="w-full bg-slate-50 border border-slate-200 rounded-lg p-3 focus:border-brand-blue outline-none transition-colors" placeholder="Nombre de tu empresa"></div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-slate-700 mb-2">Servicio</label>
+                            <select class="w-full bg-slate-50 border border-slate-200 rounded-lg p-3 text-slate-600 focus:border-brand-blue outline-none transition-colors">
+                                <option>Desarrollo de Software</option>
+                                <option>Ciberseguridad</option>
+                                <option>Infraestructura TI</option>
+                                <option>Mobiliario</option>
+                                <option>Consultoría</option>
+                            </select>
+                        </div>
+                        <div><label class="block text-sm font-bold text-slate-700 mb-2">Mensaje</label><textarea rows="4" class="w-full bg-slate-50 border border-slate-200 rounded-lg p-3 focus:border-brand-blue outline-none transition-colors" placeholder="Detalles..."></textarea></div>
+                        <button type="button" class="w-full bg-slate-900 text-white font-bold py-4 rounded-lg hover:bg-brand-blue transition-colors shadow-lg">Enviar Mensaje</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MAP SECTION -->
+    <section id="ubicacion" class="w-full h-96 bg-slate-200 relative z-10">
+        <iframe 
+            src="https://maps.google.com/maps?q=Av.+Principal+de+Las+Fuentes,+El+Paraíso,+Caracas&t=&z=15&ie=UTF8&iwloc=&output=embed" 
+            width="100%" 
+            height="100%" 
+            style="border:0;" 
+            allowfullscreen="" 
+            loading="lazy" 
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Ubicación Tecnosoluciones 2023">
+        </iframe>
+        <div class="absolute top-4 left-4 md:left-10 bg-white/90 backdrop-blur p-4 rounded-lg shadow-lg max-w-xs border-l-4 border-brand-orange">
+             <p class="font-bold text-slate-900 text-sm">Nuestra Sede</p>
+             <p class="text-xs text-slate-600 mt-1">Av. Principal de Las Fuentes, El Paraíso, Caracas.</p>
+        </div>
+    </section>
+
+    <!-- FOOTER (Updated with Social Icons) -->
+    <footer class="bg-slate-900 text-slate-400 py-12 border-t border-slate-800 relative z-10">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center mb-8 text-center md:text-left">
+                <div class="mb-4 md:mb-0">
+                   <span class="font-bold text-xl text-white">TECNOSOLUCIONES</span>
+                   <p class="text-sm mt-2">RIF: J-503882336</p>
+                </div>
+                
+                <!-- VISITOR COUNTER (Simulated) -->
+                <div class="flex items-center gap-3 bg-slate-800 px-4 py-2 rounded-full border border-slate-700">
+                    <div class="flex space-x-1">
+                         <div class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
+                    </div>
+                    <span class="text-xs font-mono text-slate-300">Visitas: <span id="visitor-count" class="text-white font-bold">Cargando...</span></span>
+                </div>
+
+                <!-- SOCIAL MEDIA ICONS -->
+                <div class="flex gap-4 mt-4 md:mt-0 items-center">
+                    <a href="#" target="_blank" class="text-slate-400 hover:text-pink-500 transition-colors" title="Instagram">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                    </a>
+                    <a href="#" target="_blank" class="text-slate-400 hover:text-blue-600 transition-colors" title="Facebook">
+                         <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.791-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                    </a>
+                    <a href="#" target="_blank" class="text-slate-400 hover:text-white transition-colors" title="TikTok">
+                         <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
+                    </a>
+                    <a href="https://wa.me/584241760186" target="_blank" class="text-slate-400 hover:text-green-500 transition-colors" title="WhatsApp">
+                         <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.151-.174.2-.298.3-.495.099-.198.05-.372-.025-.52-.075-.149-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+                    </a>
+                </div>
+            </div>
+            <div class="border-t border-slate-800 pt-8 text-sm text-center md:text-left">
+                <p>&copy; 2026 Tecnosoluciones 2023 C.A. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODAL PRODUCTO -->
+    <div id="product-modal" class="fixed inset-0 z-[60] hidden bg-slate-900/80 items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl transform transition-all animate-fade-in relative">
+            <button onclick="closeModal()" class="absolute top-4 right-4 bg-white/50 hover:bg-white text-slate-800 rounded-full p-2 z-10 transition-colors">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+            <div class="h-64 md:h-80 bg-slate-100">
+                <img id="modal-img" src="" alt="Producto" class="w-full h-full object-cover">
+            </div>
+            <div class="p-8">
+                <h3 id="modal-title" class="text-2xl font-bold text-slate-900 mb-2">Nombre Producto</h3>
+                <p class="text-slate-600 mb-6">Solicita precio y disponibilidad actual escribiéndonos directamente.</p>
+                <a id="modal-whatsapp-btn" href="#" target="_blank" class="flex items-center justify-center gap-2 w-full bg-green-500 hover:bg-green-600 text-white font-bold py-4 rounded-xl transition-all shadow-lg hover:shadow-green-500/30">
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.151-.174.2-.298.3-.495.099-.198.05-.372-.025-.52-.075-.149-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+                    Pedir Cotización por WhatsApp
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL SERVICIO (Nuevo) -->
+    <div id="service-modal" class="fixed inset-0 z-[70] hidden bg-slate-900/90 items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-3xl w-full overflow-hidden shadow-2xl transform transition-all animate-fade-in relative flex flex-col max-h-[90vh]">
+            <button onclick="closeServiceModal()" class="absolute top-4 right-4 bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-full p-2 z-10 transition-colors">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+            
+            <div class="bg-brand-blue p-8 text-white relative overflow-hidden flex-shrink-0">
+                <div class="absolute top-0 right-0 -mr-10 -mt-10 w-40 h-40 bg-white/10 rounded-full blur-2xl"></div>
+                <h3 id="service-modal-title" class="text-3xl font-extrabold relative z-10">Título del Servicio</h3>
+                <p id="service-modal-subtitle" class="text-blue-100 mt-2 relative z-10">Subtítulo descriptivo</p>
+            </div>
+            
+            <div class="p-8 overflow-y-auto">
+                <div class="prose max-w-none text-slate-600">
+                    <p id="service-modal-desc" class="mb-6 text-lg">Descripción general del servicio...</p>
+                    
+                    <h4 class="text-brand-blue font-bold text-lg mb-4 border-b border-slate-100 pb-2">Qué incluye nuestra solución:</h4>
+                    <ul id="service-modal-list" class="grid md:grid-cols-2 gap-x-8 gap-y-3">
+                        <!-- Lista dinámica -->
+                    </ul>
+                </div>
+                
+                <div class="mt-8 pt-6 border-t border-slate-100 flex justify-end">
+                    <a href="#contacto" onclick="closeServiceModal()" class="bg-brand-orange text-white px-6 py-3 rounded-lg font-bold hover:bg-orange-600 transition-colors shadow-md">
+                        Solicitar Presupuesto para esto
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // SERVICE DETAILS DATA
+        const SERVICE_DETAILS = {
+            'infraestructura': {
+                title: "Infraestructura TI & Redes",
+                subtitle: "La columna vertebral de su operación digital.",
+                description: "Diseñamos, instalamos y certificamos redes de alto rendimiento. Desde un pequeño rack hasta Data Centers completos, garantizamos conectividad estable y escalable.",
+                features: [
+                    "Diseño y ejecución de Data Centers",
+                    "Cableado Estructurado (Cat6, Cat6A, Cat7)",
+                    "Instalación de Fibra Óptica",
+                    "Sistemas de Respaldo de Energía (UPS Online)",
+                    "Climatización de Precisión para servidores",
+                    "Certificación de puntos de red",
+                    "Organización y peinado de Racks",
+                    "Instalación de Suelo Técnico"
+                ]
+            },
+            'software': {
+                title: "Desarrollo de Software",
+                subtitle: "Soluciones digitales a la medida de su negocio.",
+                description: "Transformamos ideas en código. Creamos plataformas robustas, seguras y fáciles de usar que automatizan sus procesos y mejoran la experiencia de sus clientes.",
+                features: [
+                    "Páginas Web Corporativas y Landing Pages",
+                    "Tiendas Online (E-commerce)",
+                    "Aplicaciones Móviles (Android / iOS)",
+                    "Sistemas de Gestión Administrativa (ERP)",
+                    "Desarrollo de Intranets",
+                    "Integración con Pasarelas de Pago",
+                    "Automatización de Procesos",
+                    "Mantenimiento y Soporte de Software"
+                ]
+            },
+            'ciberseguridad': {
+                title: "Ciberseguridad Avanzada",
+                subtitle: "Proteja sus activos más valiosos: sus datos.",
+                description: "Implementamos estrategias de defensa en profundidad para blindar su empresa contra ataques informáticos, robo de información y accesos no autorizados.",
+                features: [
+                    "Seguridad Perimetral (Firewalls Next-Gen)",
+                    "Sistemas de CCTV IP con IA",
+                    "Controles de Acceso Biométricos y RFID",
+                    "Protección de Endpoint (Antivirus Corporativo)",
+                    "VPN Corporativas Seguras",
+                    "Auditoría y Hacking Ético",
+                    "Detección de Intrusos (IDS/IPS)",
+                    "Recuperación ante Desastres"
+                ]
+            },
+            'mobiliario': {
+                title: "Mobiliario Corporativo",
+                subtitle: "Espacios que inspiran productividad y confort.",
+                description: "Equipamos oficinas modernas con mobiliario ergonómico de alta durabilidad. Creamos ambientes de trabajo funcionales que cuidan la salud de su equipo.",
+                features: [
+                    "Sillas Ergonómicas Certificadas",
+                    "Escritorios Gerenciales y Operativos",
+                    "Estaciones de Trabajo Modulares (Bench)",
+                    "Archivos Móviles y Estantería",
+                    "Mesas de Conferencia",
+                    "Recepciones a medida",
+                    "Tabiquería y División de Espacios",
+                    "Sillas de Espera y Visitante"
+                ]
+            }
+        };
+
+        // SERVICE MODAL LOGIC
+        const serviceModal = document.getElementById('service-modal');
+        const sTitle = document.getElementById('service-modal-title');
+        const sSubtitle = document.getElementById('service-modal-subtitle');
+        const sDesc = document.getElementById('service-modal-desc');
+        const sList = document.getElementById('service-modal-list');
+
+        function openServiceModal(serviceKey) {
+            const data = SERVICE_DETAILS[serviceKey];
+            if(!data) return;
+
+            sTitle.innerText = data.title;
+            sSubtitle.innerText = data.subtitle;
+            sDesc.innerText = data.description;
+            
+            // Clear and populate list
+            sList.innerHTML = '';
+            data.features.forEach(feature => {
+                const li = document.createElement('li');
+                li.className = "flex items-start gap-2";
+                li.innerHTML = `<svg class="w-5 h-5 text-green-500 mt-1 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> <span>${feature}</span>`;
+                sList.appendChild(li);
+            });
+
+            serviceModal.classList.remove('hidden');
+            serviceModal.classList.add('flex');
+        }
+
+        function closeServiceModal() {
+            serviceModal.classList.add('hidden');
+            serviceModal.classList.remove('flex');
+        }
+
+        serviceModal.addEventListener('click', (e) => {
+            if (e.target === serviceModal) closeServiceModal();
+        });
+
+        // EXISTING LOGIC (Menu, Scroll, Product Modal...)
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('glass-nav', 'py-2');
+                navbar.classList.remove('py-4', 'bg-transparent');
+            } else {
+                navbar.classList.remove('glass-nav', 'py-2');
+                navbar.classList.add('py-4', 'bg-transparent');
+            }
+        });
+
+        function filterCatalog(category) {
+            const items = document.querySelectorAll('.catalog-item');
+            const buttons = document.querySelectorAll('.filter-btn');
+            
+            buttons.forEach(btn => {
+                if(btn.dataset.filter === category) {
+                    btn.classList.add('bg-brand-blue', 'text-white', 'shadow-md');
+                    btn.classList.remove('text-slate-600', 'hover:bg-white');
+                } else {
+                    btn.classList.remove('bg-brand-blue', 'text-white', 'shadow-md');
+                    btn.classList.add('text-slate-600', 'hover:bg-white');
+                }
+            });
+
+            items.forEach(item => {
+                if (category === 'all' || item.classList.contains(category)) {
+                    item.style.display = 'block';
+                    item.classList.remove('reveal', 'active');
+                    void item.offsetWidth; 
+                    item.classList.add('reveal', 'active');
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        function updateCounter() {
+            let count = localStorage.getItem('pageVisits');
+            if (!count) { count = 1240; } else {
+                if(!sessionStorage.getItem('sessionActive')) {
+                    count = parseInt(count) + 1;
+                    sessionStorage.setItem('sessionActive', 'true');
+                }
+            }
+            localStorage.setItem('pageVisits', count);
+            document.getElementById('visitor-count').innerText = parseInt(count).toLocaleString();
+        }
+        updateCounter();
+
+        const productModal = document.getElementById('product-modal');
+        const modalImg = document.getElementById('modal-img');
+        const modalTitle = document.getElementById('modal-title');
+        const modalBtn = document.getElementById('modal-whatsapp-btn');
+
+        function openModal(imgSrc, title) {
+            modalImg.src = imgSrc;
+            modalTitle.innerText = title;
+            const message = encodeURIComponent(`Hola Tecnosoluciones, estoy interesado en cotizar: ${title}`);
+            modalBtn.href = `https://wa.me/584241760186?text=${message}`;
+            productModal.classList.remove('hidden');
+            productModal.classList.add('flex');
+        }
+
+        function closeModal() {
+            productModal.classList.add('hidden');
+            productModal.classList.remove('flex');
+        }
+
+        productModal.addEventListener('click', (e) => {
+            if (e.target === productModal) closeModal();
+        });
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('active');
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
